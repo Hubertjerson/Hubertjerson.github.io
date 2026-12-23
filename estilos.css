@@ -1,0 +1,269 @@
+@font-face {
+  font-family: Archivo;
+  src: url(fuentes/archivo.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --papel: #ffffff;
+  --tinta: #111314;
+  --gris: #4b5153;
+  --linea: #cfd5d6;
+  --borde: #6f797b;
+  --marco: #eceff0;
+  --accion: #a62c37;
+
+  --f1: #111314;
+  --f1t: #ffffff;
+  --f1d: #b6bfc1;
+  --f1b: #c03542;
+  --f1bt: #ffffff;
+
+  --f2: #b6bfc1;
+  --f2t: #111314;
+  --f2d: #3c4244;
+  --f2b: #a62c37;
+  --f2bt: #ffffff;
+
+  --f3: #e6eaeb;
+  --f3t: #111314;
+  --f3d: #4b5153;
+  --f3b: #a62c37;
+  --f3bt: #ffffff;
+
+  /* Fuera de las franjas */
+  --fondo: var(--papel);
+  --texto: var(--tinta);
+  --dato: var(--gris);
+  --boton: var(--accion);
+  --boton-texto: var(--papel);
+}
+
+/* Base, también para el interior del visor */
+*, ::before, ::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif;
+}
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 750; font-stretch: 118%; letter-spacing: -.02em; }
+
+:focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; }
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ancho { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+
+.f1 { --fondo: var(--f1); --texto: var(--f1t); --dato: var(--f1d); --boton: var(--f1b); --boton-texto: var(--f1bt); }
+.f2 { --fondo: var(--f2); --texto: var(--f2t); --dato: var(--f2d); --boton: var(--f2b); --boton-texto: var(--f2bt); }
+.f3 { --fondo: var(--f3); --texto: var(--f3t); --dato: var(--f3d); --boton: var(--f3b); --boton-texto: var(--f3bt); }
+.f1, .f2, .f3 { background: var(--fondo); color: var(--texto); }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: .7rem 1.4rem;
+  border-radius: 4px;
+  background: var(--boton);
+  color: var(--boton-texto);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.boton:hover { background: var(--texto); color: var(--fondo); text-decoration: underline; }
+
+/* Portafolio. Nada de aquí en adelante alcanza al interior del visor */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+:is(.portada, main) :is(ol, ul) { list-style: none; }
+:is(.portada, main) :is(h1, h2, h3, h4) { text-wrap: balance; }
+:is(.portada, main) :is(p, blockquote) { text-wrap: pretty; }
+main h4 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.portada a, main a:not(.boton) { color: inherit; text-underline-offset: .22em; }
+.datos { color: var(--dato); font-size: 1rem; }
+
+/* La proporción se fija aquí y no con la imagen: si la captura falla, el espacio no cambia */
+.captura {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: left top;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background: var(--marco);
+  color: var(--tinta);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.captura.telefono { aspect-ratio: 9 / 17; border-radius: 14px; }
+
+/* Portada */
+.portada { padding-bottom: 2.4rem; }
+.portada ul { display: flex; gap: 1.6rem; padding: .9rem 0 1.9rem; white-space: nowrap; }
+.portada nav a { display: block; padding: .5rem 0; font-weight: 600; text-decoration: none; }
+.portada nav a:hover { text-decoration: underline; }
+h1 { font-size: clamp(3.4rem, 12vw, 6.7rem); line-height: .95; letter-spacing: -.035em; }
+.oficio { max-width: 22ch; margin-top: 1.2rem; font-size: clamp(1.25rem, 2.4vw, 1.55rem); font-weight: 650; line-height: 1.3; }
+.portada blockquote { max-width: 36ch; margin-top: 1rem; font-size: 1.15rem; line-height: 1.45; }
+.guia { max-width: 40ch; margin-top: .5rem; color: var(--gris); }
+.guia a { color: var(--tinta); font-weight: 600; }
+
+/* Franjas */
+.franja { padding-block: 3rem; }
+.franja > .ancho { display: grid; gap: 2.2rem; }
+.franja h3, .contacto h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.02; }
+.que { max-width: 44ch; margin: 1rem 0 1.4rem; font-size: 1.15rem; line-height: 1.5; }
+.franja .datos { max-width: 44ch; margin-top: 1rem; }
+
+/* Shaolin Sushi: la línea se corta y vuelve */
+.tomas .telefono { display: none; }
+.corte h4 { margin-bottom: 1.2rem; }
+.corte li { position: relative; padding: 0 0 1.5rem 1.8rem; }
+.corte li:last-child { padding-bottom: 0; }
+.corte li::before {
+  content: '';
+  position: absolute;
+  left: calc(.4rem - 1.5px);
+  top: .8rem;
+  bottom: -.8rem;
+  border-left: 3px solid var(--dato);
+}
+.corte li:nth-child(2)::before { border-left-style: dashed; }
+.corte li:last-child::before { display: none; }
+.corte li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .4rem;
+  width: .8rem;
+  height: .8rem;
+  border: 3px solid var(--texto);
+  border-radius: 50%;
+  background: var(--texto);
+}
+.corte li:nth-child(2)::after { background: var(--fondo); }
+.corte b, .par b, .verbos b { display: block; font-weight: 700; }
+.corte span, .par span, .verbos span { color: var(--dato); }
+
+/* Class Checkin: cada app con su autor */
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: min(26rem, 100%); }
+.par figcaption { margin-top: .7rem; line-height: 1.35; }
+
+/* Herse y Herse Panel */
+.agentes > .ancho { gap: 4.5rem; }
+.agentes article { display: grid; gap: 2rem; }
+.agentes h3 { font-size: clamp(2rem, 3vw, 2.6rem); }
+.verbos li { padding: .7rem 0 .9rem; border-top: 1px solid var(--borde); }
+.verbos b { font-size: 1.5rem; font-weight: 750; font-stretch: 118%; letter-spacing: -.02em; line-height: 1.25; }
+.burbuja { display: flex; gap: 1rem; margin-top: -2.5rem; padding-left: 1rem; }
+.burbuja .captura { position: relative; flex: none; width: 7rem; height: 7rem; border-radius: 50%; line-height: 7rem; text-align: center; }
+.burbuja p { max-width: 30ch; padding-top: 2.8rem; line-height: 1.4; }
+
+/* Otros proyectos */
+.breves { padding-block: 3.5rem; }
+.breves h3, .sobre h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; }
+.breves ul { display: grid; margin-top: 1.4rem; }
+.breves li { padding-block: 1.3rem; border-top: 1px solid var(--linea); }
+.breves p { max-width: 46ch; margin-top: .35rem; }
+
+/* Sobre mí: presentación corta y una línea con sus tres etapas */
+.sobre { display: grid; gap: 1.2rem; padding-block: 2.2rem 4.5rem; border-top: 2px solid var(--tinta); }
+.sobre > p { max-width: 50ch; font-size: 1.15rem; line-height: 1.5; }
+.sobre h3 { margin-top: 1.4rem; font-size: 1.15rem; line-height: 1.3; }
+.trayecto li { position: relative; padding: 0 0 1.6rem 1.8rem; }
+.trayecto li:last-child { padding-bottom: 0; }
+.trayecto li::before {
+  content: '';
+  position: absolute;
+  left: calc(.4rem - 1.5px);
+  top: .8rem;
+  bottom: -.8rem;
+  border-left: 3px solid var(--borde);
+}
+.trayecto li:last-child::before { display: none; }
+.trayecto li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .4rem;
+  width: .8rem;
+  height: .8rem;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+.trayecto b { display: block; font-size: 1.5rem; font-weight: 750; font-stretch: 118%; letter-spacing: -.02em; line-height: 1.25; }
+.trayecto p { color: var(--gris); }
+.trayecto .detalle { max-width: 40ch; margin-top: .2rem; }
+
+/* Contacto */
+.contacto > .ancho { gap: 0; }
+.contacto p { max-width: 36ch; margin-top: .8rem; font-size: 1.15rem; line-height: 1.5; }
+.acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; margin-top: 1.8rem; }
+.acciones a:not(.boton) { padding-block: .4rem; font-weight: 600; }
+
+@media (min-width: 700px) {
+  picture .captura { aspect-ratio: 16 / 10; }
+
+  .corte ol { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .corte li, .corte li:last-child { padding: 1.7rem 1.5rem 0 0; }
+  .corte li::before { inset: calc(.4rem - 1.5px) 0 auto; border-left: 0; border-top: 3px solid var(--dato); }
+  .corte li:nth-child(2)::before { border-top-style: dashed; }
+  .corte li:last-child::before { display: block; }
+  .corte li::after { top: 0; }
+
+  .checkin > .ancho { grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
+  .par { order: -1; }
+
+  .breves ul { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .trayecto { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .trayecto li, .trayecto li:last-child { padding: 1.6rem 1.8rem 0 0; }
+  .trayecto li::before { inset: calc(.4rem - 1.5px) 0 auto; border-left: 0; border-top: 3px solid var(--borde); }
+  .trayecto li::after { top: 0; }
+  .acciones { flex-direction: row; align-items: center; gap: 2rem; }
+}
+
+@media (min-width: 1000px) {
+  h1 { font-size: clamp(4rem, 7.3vw, 6.7rem); }
+  .franja { padding-block: 4.5rem; }
+
+  /* La captura principal nace en la portada y entra en su franja */
+  .shaolin { padding-block: 3rem 4rem; }
+  .shaolin > .ancho { grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: start; }
+  /* Medidas en % del ancho: el teléfono parte bajo los precios de la comanda, a cualquier tamaño */
+  .tomas { position: relative; margin-top: -21rem; padding-bottom: 24.5%; }
+  .tomas .telefono { display: block; position: absolute; right: -1rem; top: 0; margin-top: 43.5%; width: 23%; }
+  .corte { grid-column: 1 / -1; }
+
+  .checkin > .ancho { grid-template-columns: 7fr 5fr; gap: 5rem; }
+  .par { gap: 1.6rem; width: min(30rem, 100%); }
+  .par figure + figure { margin-top: 3.5rem; }
+
+  /* 22,5rem de captura más 4,5rem de burbuja a la vista = 27rem: los dos nombres quedan a la misma altura */
+  .agentes > .ancho { grid-template-columns: 7fr 5fr; gap: 4rem; align-items: start; }
+  .agentes .media { order: -1; }
+  .agentes picture .captura { height: 27rem; aspect-ratio: auto; }
+  /* Corre la captura para que el recorte quite el menú lateral y no la tarjeta del costo */
+  .agentes .panel picture .captura { height: 22.5rem; object-position: -5.25rem 0; }
+  .burbuja { height: 7rem; }
+  .agentes .herse { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+  .herse .media { grid-column: 1 / -1; }
+
+  .breves { padding-block: 5rem 4rem; }
+}

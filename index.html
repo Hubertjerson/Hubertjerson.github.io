@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Jerson Huaman, desarrollador de software</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/archivo.woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="visor.css">
+  <script src="visor.js" defer></script>
+</head>
+<body>
+  <header class="portada ancho">
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <h1>Jerson<br>Huaman</h1>
+    <p class="oficio">Desarrollador de software en Santiago de Chile</p>
+    <blockquote>«Siempre quise tener un equipo que convirtiera mis ideas en apps. Así que lo construí.»</blockquote>
+    <p class="guia">Ese equipo es <a href="#herse">Herse</a>, uno de los proyectos que puedes recorrer aquí.</p>
+  </header>
+
+  <main>
+    <section id="proyectos" aria-labelledby="t-proyectos">
+      <h2 id="t-proyectos" class="oculto">Proyectos</h2>
+
+      <article class="franja f1 shaolin">
+        <div class="ancho">
+          <div>
+            <h3>Shaolin Sushi</h3>
+            <p class="que">Las mesas, la caja y los pedidos de un restaurante, en un solo sistema. El cliente también pide desde su teléfono.</p>
+            <a class="boton" href="#shaolin-sushi">Recorrer Shaolin Sushi</a>
+            <p class="datos">2026. Django, PostgreSQL, Angular, Ionic y Azure. Mi proyecto de título en Duoc UC.</p>
+          </div>
+          <div class="tomas">
+            <picture>
+              <source media="(max-width: 699.98px)" srcset="capturas/shaolin-mesas-cel.webp" width="960" height="960">
+              <img class="captura" src="capturas/shaolin-mesas.webp" width="1600" height="1000" fetchpriority="high" alt="Comanda abierta de una mesa, con sus productos y el subtotal">
+            </picture>
+            <img class="captura telefono" src="capturas/shaolin-pedido.webp" width="720" height="1360" loading="lazy" alt="Pedido ya enviado por un cliente en la app, con sus productos y el total">
+          </div>
+          <div class="corte">
+            <h4>El mesón sigue vendiendo sin internet</h4>
+            <ol>
+              <li><b>Hay conexión</b> <span>Cada venta llega al sistema.</span></li>
+              <li><b>Se corta</b> <span>Las ventas quedan guardadas en el navegador.</span></li>
+              <li><b>Vuelve</b> <span>Las ventas guardadas se sincronizan.</span></li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <article class="franja f2 checkin">
+        <div class="ancho">
+          <div>
+            <h3>Class Checkin</h3>
+            <p class="que">El estudiante genera un código QR en su app y el profesor lo escanea para registrar la asistencia.</p>
+            <a class="boton" href="#class-checkin">Recorrer Class Checkin</a>
+            <p class="datos">2024. Ionic, Angular y Capacitor. Dos apps, hechas entre dos.</p>
+          </div>
+          <div class="par">
+            <figure>
+              <img class="captura telefono" src="capturas/class-qr.webp" width="720" height="1360" loading="lazy" alt="Código QR del estudiante">
+              <figcaption><b>App de estudiantes</b> <span>La hice yo</span></figcaption>
+            </figure>
+            <figure>
+              <img class="captura telefono" src="capturas/class-escaneo.webp" width="720" height="1360" loading="lazy" alt="Escaneo del código QR del estudiante en la app del profesor">
+              <figcaption><b>App de profesores</b> <span>La hizo Vicente Riquelme</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <div class="franja f3 agentes">
+        <div class="ancho">
+          <article class="herse">
+            <div>
+              <h3>Herse</h3>
+              <p class="que">Un equipo de agentes de IA que recibe un encargo de software y lo trabaja en tres pasos.</p>
+              <a class="boton" href="#herse">Recorrer Herse</a>
+              <p class="datos">2026. Node.js y SQLite. Proyecto propio, con código público.</p>
+            </div>
+            <ol class="verbos">
+              <li><b>Especifica</b> <span>Escribe qué se va a construir.</span></li>
+              <li><b>Programa</b> <span>Varios agentes a la vez.</span></li>
+              <li><b>Revisa</b> <span>Si algo falla, vuelve a quien lo programó.</span></li>
+            </ol>
+            <picture class="media">
+              <source media="(max-width: 699.98px)" srcset="capturas/herse-desarrollo-cel.webp" width="960" height="960">
+              <img class="captura" src="capturas/herse-desarrollo.webp" width="1600" height="1000" loading="lazy" alt="Dos agentes de Herse en curso a la vez, cada uno con su tarea">
+            </picture>
+          </article>
+
+          <article class="panel">
+            <div>
+              <h3>Herse Panel</h3>
+              <p class="que">Muestra en vivo qué hacen los agentes de Herse, cuántos tokens usan y cuánto cuestan.</p>
+              <a class="boton" href="#herse-panel">Recorrer Herse Panel</a>
+              <p class="datos">2026. Go, Wails y TypeScript. App de escritorio para Windows, con código público.</p>
+            </div>
+            <div class="media">
+              <picture>
+                <source media="(max-width: 699.98px)" srcset="capturas/panel-resumen-cel.webp" width="960" height="960">
+                <img class="captura" src="capturas/panel-resumen.webp" width="1600" height="1000" loading="lazy" alt="Resumen con los agentes activos, los tokens y el costo de hoy">
+              </picture>
+              <div class="burbuja">
+                <img class="captura" src="capturas/panel-burbuja-detalle.webp" width="336" height="336" loading="lazy" alt="La burbuja">
+                <p>Minimizado, queda esta burbuja: avisa si hay agentes trabajando.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="breves ancho">
+        <h3>Otros proyectos</h3>
+        <ul>
+          <li>
+            <h4>Inscripción de cursos</h4>
+            <p>Administra alumnos, cursos e inscripciones, con cuentas y permisos.</p>
+            <p class="datos">2023. Angular, NgRx y Angular Material. Proyecto final del curso de Angular.</p>
+          </li>
+          <li>
+            <h4>Tienda de ropa</h4>
+            <p>Categorías, detalle de cada producto y un carrito que respeta el stock.</p>
+            <p class="datos">2022. React. Proyecto final del curso de React.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sobre ancho" id="sobre-mi" aria-labelledby="t-sobre-mi">
+      <h2 id="t-sobre-mi">Sobre mí</h2>
+      <p>Soy Jerson Huaman, ingeniero en informática. Programo aplicaciones web y móviles, y estoy disponible para un puesto o para un proyecto.</p>
+      <h3>Estudios y práctica</h3>
+      <ol class="trayecto">
+        <li>
+          <p class="cuando">2021 a 2023</p>
+          <b>Coderhouse</b>
+          <p class="detalle">Cursos de React, Angular, JavaScript y Python.</p>
+        </li>
+        <li>
+          <p class="cuando">2023 a 2026</p>
+          <b>Duoc UC</b>
+          <p class="detalle">Ingeniería en Informática. Titulado.</p>
+        </li>
+        <li>
+          <p class="cuando">Agosto a diciembre de 2026</p>
+          <b>AFP PlanVital</b>
+          <p class="detalle">Práctica de desarrollo front end. Hice componentes en Angular para el nuevo panel de afiliados, los conecté con los servicios y escribí pruebas unitarias, con la guía de desarrolladores senior.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="franja f1 contacto" id="contacto" aria-labelledby="t-contacto">
+      <div class="ancho">
+        <h2 id="t-contacto">Escríbeme</h2>
+        <p>Busco empleo como desarrollador y también tomo proyectos.</p>
+        <div class="acciones">
+          <a class="boton" href="https://wa.me/56946527196">Escribirme por WhatsApp</a>
+          <a href="mailto:hu.huaman@duocuc.cl">hu.huaman@duocuc.cl</a>
+          <a href="https://www.linkedin.com/in/hubert-huaman">Ver mi LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="visor" aria-labelledby="v-titulo"></dialog>
+</body>
+</html>

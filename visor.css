@@ -1,0 +1,142 @@
+#visor {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--papel);
+  color: var(--tinta);
+}
+#visor[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+#visor [hidden] { display: none; }
+#visor ol, #visor ul { list-style: none; }
+#visor button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#visor p { max-width: 45ch; } /* 60 caracteres por línea como máximo, medido con Archivo */
+
+/* Cabecera: conserva el color de la franja del proyecto */
+#visor #v-cab .ancho { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
+#visor #v-titulo { font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.15; }
+#visor #v-cerrar { flex: none; min-height: 2.75rem; padding: 0 .2rem; font-weight: 700; }
+
+/* Centro: lo único que se desplaza */
+#visor #v-cuerpo { overflow-y: auto; }
+#visor #v-cuerpo .ancho { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-block: 1rem 2rem; }
+#visor :is(#v-problema, #v-resto) h3 { margin-bottom: .15rem; font-size: 1.0625rem; font-stretch: 100%; letter-spacing: 0; }
+#visor #v-resto { display: grid; align-content: start; gap: 1.2rem; margin-top: .6rem; padding-top: 1.3rem; border-top: 1px solid var(--linea); }
+#visor #v-resto ul { margin-top: .4rem; }
+#visor #v-resto a { display: inline-block; padding: .35rem 0; color: var(--accion); font-weight: 600; text-underline-offset: .22em; }
+
+/* Paradas */
+#visor #v-linea { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-bottom: .7rem; }
+#visor #v-linea li { position: relative; }
+#visor #v-linea li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(.25rem + 1.125rem - 2px);
+  left: 50%;
+  width: 100%;
+  height: 4px;
+  background: var(--linea);
+}
+#visor #v-linea li.hecha::after { background: var(--accion); }
+#visor #v-linea button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .3rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .25rem .3rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+#visor .numero {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid var(--borde);
+  border-radius: 50%;
+  background: var(--papel);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#visor .hecha .numero { border-color: var(--accion); }
+#visor #v-linea [aria-current] .numero { border-color: var(--accion); background: var(--accion); color: var(--papel); }
+#visor [aria-current] .nombre { font-weight: 700; }
+
+/* Marco: mide lo mismo en todos los pasos, para que nada salte */
+#visor #v-recorrido { --ancho-marco: max(min(100%, 15rem), min(100%, 100dvh - 24rem)); }
+#visor #v-marco {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: var(--ancho-marco);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--marco);
+}
+#visor #v-marco picture { display: contents; }
+#visor #v-marco source { display: none; } /* si no, ocuparía una fila del marco */
+#visor #v-marco img { width: 100%; height: 100%; border: 1px solid var(--borde); border-radius: 4px; object-fit: cover; }
+#visor #v-marco img.telefono { border-radius: 14px; }
+#visor #v-marco p { padding: 1rem; font-size: 1rem; line-height: 1.35; text-align: center; }
+#visor #v-marco b { display: block; margin-bottom: .35rem; }
+#visor #v-paso { margin: .8rem 0 .2rem; font-size: 1.25rem; line-height: 1.2; }
+
+/* Pie: tres columnas, para que nada se mueva cuando falta un botón */
+#visor #v-pie { border-top: 1px solid var(--linea); }
+#visor #v-pie .ancho { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .8rem; min-height: 4.25rem; }
+#visor #v-pie button { min-height: 2.9rem; padding: 0 1.1rem; border: 2px solid var(--accion); border-radius: 4px; color: var(--accion); font-weight: 700; }
+#visor #v-ant { justify-self: start; }
+#visor #v-avance { grid-column: 2; font-variant-numeric: tabular-nums; }
+#visor #v-pie #v-sig { grid-column: 3; justify-self: end; background: var(--accion); color: var(--papel); }
+
+/* Solo con cursor: en pantallas táctiles el :hover se queda pegado tras el toque */
+@media (hover: hover) {
+  #visor #v-cerrar:hover { text-decoration: underline; text-underline-offset: .22em; }
+  #visor #v-linea button:not([aria-current]):hover .numero { background: var(--marco); }
+  #visor #v-pie #v-ant:hover { background: var(--marco); }
+  #visor #v-pie #v-sig:hover { border-color: var(--tinta); background: var(--tinta); }
+}
+
+/* Con colores forzados el relleno desaparece: el paso actual usa los de selección */
+@media (forced-colors: active) {
+  #visor #v-linea [aria-current] .numero { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+}
+
+@media (width < 700px) {
+  /* Los nombres de las paradas quedan solo para el lector de pantalla */
+  #visor .nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (width >= 700px) {
+  #visor #v-recorrido { --ancho-marco: max(min(100%, 15rem), min(100%, (100dvh - 23rem) * 1.6)); }
+  #visor #v-marco { aspect-ratio: 16 / 10; }
+  #visor #v-marco img.telefono { width: auto; height: 94%; aspect-ratio: 9 / 17; }
+  #visor #v-explica { width: var(--ancho-marco); margin-inline: auto; }
+}
+
+@media (width >= 1000px) {
+  #visor #v-cab .ancho { min-height: 4.5rem; }
+  #visor #v-cuerpo .ancho { grid-template: auto 1fr / minmax(0, 4fr) minmax(0, 8fr); gap: 1.4rem 4rem; padding-block: 1.8rem; }
+  #visor #v-recorrido { grid-area: 1 / 2 / 3 / 3; }
+  #visor #v-resto { margin-top: 0; }
+}
+
+/* Portátil: captura más grande y la explicación arriba, para que no se esconda tras el pie */
+@media (width >= 1000px) and (height < 45.5rem) {
+  #visor #v-recorrido { --ancho-marco: min(100%, 36rem); display: flex; flex-direction: column; }
+  #visor #v-marco { order: 1; min-height: 0; } /* sin el 0, una captura de teléfono lo estira */
+  #visor #v-explica { margin-bottom: .7rem; }
+  #visor #v-paso { margin-top: 0; }
+  #visor #v-texto { min-height: 3.1em; } /* dos líneas siempre: la captura no salta entre pasos */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #visor .numero, #visor #v-linea li::after { transition: background-color .15s, border-color .15s, color .15s; }
+}
